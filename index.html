@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Paperlist | Coming Soon</title>
+<title>Paperlist | Paper Dash Demonlist</title>
 
 <style>
 * {
@@ -13,150 +13,239 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
   background: #11151d;
   color: #f4f6fa;
   font-family: Arial, sans-serif;
-  overflow-x: hidden;
 }
 
-/* Main layout */
-.container {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+header {
+  padding: 28px 20px 35px;
   text-align: center;
-  padding: 25px;
+  background: #1b2230;
+  border-bottom: 1px solid #384253;
 }
 
-.content {
-  max-width: 750px;
+.back-button {
+  display: inline-block;
+  margin-bottom: 28px;
+  padding: 10px 17px;
+  background: #303e57;
+  border: 1px solid #53617a;
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
 }
 
-/* Top label */
+.back-button:hover {
+  background: #405371;
+}
+
+h1 {
+  font-size: clamp(40px, 9vw, 75px);
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.subtitle {
+  color: #aeb8c8;
+  margin-top: 10px;
+}
+
 .tag {
   display: inline-block;
-  padding: 9px 18px;
-  border: 1px solid #384253;
-  border-radius: 100px;
-  background: #1b2230;
-  color: #8de0c9;
-  font-size: 12px;
-  letter-spacing: 2px;
-
-  opacity: 0;
-  animation: fadeUp 0.8s ease forwards;
-}
-
-/* Main title */
-.title {
-  font-size: clamp(55px, 12vw, 115px);
-  font-weight: 900;
-  letter-spacing: -5px;
-  line-height: 1;
-  margin: 25px 0;
-  color: #f4f6fa;
-
-  opacity: 0;
-  animation: fadeUp 0.9s ease 0.2s forwards;
-}
-
-/* Coming soon text */
-.coming-soon {
-  font-size: clamp(20px, 4vw, 30px);
-  font-weight: bold;
-  color: #68d6b5;
   margin-bottom: 15px;
-
-  opacity: 0;
-  animation: fadeUp 0.9s ease 0.45s forwards;
+  padding: 8px 15px;
+  border-radius: 30px;
+  border: 1px solid #384253;
+  color: #68d6b5;
+  font-size: 12px;
+  letter-spacing: 1.5px;
 }
 
-/* Description */
-.description {
-  font-size: clamp(16px, 2.5vw, 19px);
-  color: #aeb8c8;
-  line-height: 1.7;
-  max-width: 550px;
-  margin: 0 auto;
-
-  opacity: 0;
-  animation: fadeUp 0.9s ease 0.65s forwards;
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
 }
 
-/* Decorative divider */
-.divider {
-  width: 60px;
-  height: 3px;
-  background: #68d6b5;
-  border-radius: 5px;
-  margin: 30px auto;
-
-  opacity: 0;
-  animation: fadeUp 0.9s ease 0.8s forwards;
-}
-
-/* Small bottom message */
-.bottom-text {
-  color: #788396;
-  font-size: 14px;
-
-  opacity: 0;
-  animation: fadeUp 0.9s ease 1s forwards;
-}
-
-/* Footer */
-.footer {
-  position: absolute;
-  bottom: 25px;
+.search {
   width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #465166;
+  background: #1b2230;
+  color: white;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.level {
+  background: #1b2230;
+  border: 1px solid #384253;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+
+.level:hover {
+  border-color: #68d6b5;
+}
+
+.level-top {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.rank {
+  font-size: 28px;
+  font-weight: 900;
+  color: #68d6b5;
+  min-width: 55px;
+}
+
+.level-name {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.creator {
+  color: #aeb8c8;
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.details {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #384253;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+  font-size: 14px;
+}
+
+.detail-label {
+  color: #788396;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.difficulty {
+  color: #ffb86b;
+  font-weight: bold;
+}
+
+.actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  filter: brightness(1.12);
+}
+
+.video {
+  background: #68d6b5;
+  color: #10251f;
+}
+
+.code-button {
+  background: #303e57;
+  color: white;
+}
+
+.code-box {
+  margin-top: 15px;
+  padding: 15px;
+  background: #101827;
+  border: 1px solid #465166;
+  border-radius: 10px;
+}
+
+.code-box[hidden] {
+  display: none;
+}
+
+.code-label {
+  font-size: 13px;
+  color: #aeb8c8;
+  margin-bottom: 10px;
+}
+
+.code-text {
+  width: 100%;
+  height: 90px;
+  resize: vertical;
+  background: #0d1320;
+  color: #68d6b5;
+  border: 1px solid #465166;
+  border-radius: 8px;
+  padding: 10px;
+  font-family: monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.code-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.empty {
+  text-align: center;
+  color: #aeb8c8;
+  padding: 30px;
+}
+
+footer {
   text-align: center;
   color: #788396;
   font-size: 13px;
+  padding: 30px;
 }
 
-/* Animations */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Mobile */
 @media (max-width: 600px) {
-
-  .title {
-    letter-spacing: -2px;
+  .level {
+    padding: 15px;
   }
 
-  .tag {
-    font-size: 10px;
-    letter-spacing: 1.5px;
+  .level-name {
+    font-size: 19px;
   }
 
-  .description {
-    font-size: 16px;
+  .rank {
+    font-size: 23px;
+    min-width: 40px;
   }
 
-  .footer {
-    position: static;
-    padding-bottom: 20px;
+  .button {
+    padding: 10px 12px;
   }
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   * {
-    animation: none !important;
+    scroll-behavior: auto !important;
     transition: none !important;
-    opacity: 1 !important;
   }
 }
 </style>
@@ -164,42 +253,369 @@ body {
 
 <body>
 
-<div class="container">
+<header>
 
-  <div class="content">
+  <a
+    href="https://diegoprogd.github.io/paperdash"
+    class="back-button"
+  >
+    ← Back to Paper Dash
+  </a>
 
-    <div class="tag">
-      OFFICIAL PAPER DASH DEMONLIST
-    </div>
+  <br>
 
-    <h1 class="title">
-      PAPERLIST
-    </h1>
-
-    <div class="coming-soon">
-      Coming Soon.
-    </div>
-
-    <p class="description">
-      The hardest Paper Dash levels.
-      Ranked by difficulty.
-      <br>
-      A new challenge is on its way.
-    </p>
-
-    <div class="divider"></div>
-
-    <p class="bottom-text">
-      Stay tuned.
-    </p>
-
+  <div class="tag">
+    OFFICIAL PAPER DASH DEMONLIST
   </div>
 
-</div>
+  <h1>PAPERLIST</h1>
 
-<div class="footer">
-  PAPERLIST 2026
-</div>
+  <p class="subtitle">
+    The hardest Paper Dash levels, ranked.
+  </p>
+
+</header>
+
+<main>
+
+<input
+  class="search"
+  id="search"
+  type="search"
+  placeholder="Search levels, creators, or verifiers..."
+  aria-label="Search levels"
+>
+
+<div id="levelList"></div>
+
+</main>
+
+<footer>
+  PAPERLIST © 2026
+</footer>
+
+<script>
+
+/*
+=====================================
+       EDIT YOUR LEVELS HERE
+=====================================
+
+Each entry is one ranked level.
+
+The FIRST entry is #1.
+The SECOND entry is #2.
+
+Fields:
+name       = Level name
+creator    = Level creator
+verifier   = Player who verified it
+difficulty = Difficulty label
+video      = Verification video URL
+code       = Paper Dash PD1 level code
+
+Leave video or code as "" if unavailable.
+
+=====================================
+*/
+
+const levels = [
+
+ {
+  name: "First Swipe",
+  creator: "Copilot",
+  verifier: "Not verified",
+  difficulty: "Beginner+",
+  video: "",
+  code: "PD1-eyJ2IjoxLCJuIjoiRmlyc3QgU3dpcGUiLCJwIjpbWzgwLDE3MF0sWzIxMCwxNzBdLFsyNzAsMjIwXSxbMzQ1LDIyMF0sWzM4NSwxMzBdLFs0NjUsMTMwXSxbNTE1LDIzMF0sWzYwMCwyMzBdLFs2NTAsMTU1XSxbNzUwLDE1NV0sWzgwNSwyNDVdLFs4NjUsMjQ1XSxbODY1LDM0MF0sWzc1NSwzNDBdLFs3MDAsNDIwXSxbNTkwLDQyMF0sWzUzNSwzMzVdLFs0NDUsMzM1XSxbMzg1LDQ0NV0sWzI3NSw0NDVdLFsyMjAsMzY1XSxbMTI1LDM2NV0sWzkwLDQ3MF0sWzIwNSw1NDBdLFszNjAsNTQwXSxbNTAwLDUwMF0sWzY1MCw1MzVdLFs4MjUsNTM1XV0sInciOls2Niw1OCw1Miw0NSw0MiwzOCwzNiwzMiwzMCwyNywyNiwyNCwyOCwyNSwyMiwyMiwyMCwxOSwyMiwyMCwxOCwxOCwyMCwyMywyMSwxOCwyNF19"
+}
+
+
+];
+
+/*
+=====================================
+   DO NOT EDIT BELOW THIS LINE
+=====================================
+*/
+
+const list = document.getElementById("levelList");
+const search = document.getElementById("search");
+
+function makeElement(tag, className = "", text) {
+  const element = document.createElement(tag);
+
+  if (className) {
+    element.className = className;
+  }
+
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+
+  return element;
+}
+
+function downloadText(filename, content) {
+  const blob = new Blob(
+    [content],
+    { type: "text/plain;charset=utf-8" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = filename;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 3000);
+}
+
+function safeFilename(name) {
+  return (
+    name
+      .replace(/[^a-z0-9_-]+/gi, "-")
+      .replace(/^-|-$/g, "")
+      .slice(0, 60) || "paper-dash-level"
+  );
+}
+
+function renderLevels(query = "") {
+  list.replaceChildren();
+
+  const filtered = levels
+    .map((level, index) => ({
+      ...level,
+      rank: index + 1
+    }))
+    .filter(level => {
+      const text = [
+        level.name,
+        level.creator,
+        level.verifier,
+        level.difficulty
+      ].join(" ").toLowerCase();
+
+      return text.includes(query.toLowerCase());
+    });
+
+  if (filtered.length === 0) {
+    list.appendChild(
+      makeElement(
+        "div",
+        "empty",
+        "No levels found."
+      )
+    );
+    return;
+  }
+
+  filtered.forEach(level => {
+    const card = makeElement("article", "level");
+
+    const top = makeElement("div", "level-top");
+
+    const rank = makeElement(
+      "div",
+      "rank",
+      "#" + level.rank
+    );
+
+    const info = makeElement("div");
+
+    info.appendChild(
+      makeElement(
+        "div",
+        "level-name",
+        level.name
+      )
+    );
+
+    info.appendChild(
+      makeElement(
+        "div",
+        "creator",
+        "by " + level.creator
+      )
+    );
+
+    top.appendChild(rank);
+    top.appendChild(info);
+    card.appendChild(top);
+
+    const details = makeElement("div", "details");
+
+    function addDetail(label, value, className = "") {
+      const item = makeElement("div");
+
+      item.appendChild(
+        makeElement(
+          "span",
+          "detail-label",
+          label
+        )
+      );
+
+      item.appendChild(
+        makeElement(
+          "span",
+          className,
+          value
+        )
+      );
+
+      details.appendChild(item);
+    }
+
+    addDetail("Verifier", level.verifier);
+
+    addDetail(
+      "Difficulty",
+      level.difficulty,
+      "difficulty"
+    );
+
+    card.appendChild(details);
+
+    const actions = makeElement("div", "actions");
+
+    // Verification video
+    if (level.video) {
+      const video = makeElement(
+        "a",
+        "button video",
+        "Watch Verification ↗"
+      );
+
+      video.href = level.video;
+      video.target = "_blank";
+      video.rel = "noopener noreferrer";
+
+      actions.appendChild(video);
+    }
+
+    // Level code section
+    if (level.code) {
+      const toggle = makeElement(
+        "button",
+        "button code-button",
+        "🔑 View Level Code"
+      );
+
+      toggle.type = "button";
+
+      const codeBox = makeElement(
+        "div",
+        "code-box"
+      );
+
+      codeBox.hidden = true;
+
+      const label = makeElement(
+        "div",
+        "code-label",
+        "Copy this code into Paper Dash Studio:"
+      );
+
+      const codeText = makeElement(
+        "textarea",
+        "code-text"
+      );
+
+      codeText.value = level.code;
+      codeText.readOnly = true;
+      codeText.setAttribute(
+        "aria-label",
+        level.name + " level code"
+      );
+
+      const codeActions = makeElement(
+        "div",
+        "code-actions"
+      );
+
+      const copyButton = makeElement(
+        "button",
+        "button code-button",
+        "📋 Copy Code"
+      );
+
+      copyButton.type = "button";
+
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(
+            level.code
+          );
+
+          copyButton.textContent = "Copied!";
+        } catch (error) {
+          codeText.focus();
+          codeText.select();
+
+          copyButton.textContent =
+            "Select and copy";
+        }
+
+        setTimeout(() => {
+          copyButton.textContent = "📋 Copy Code";
+        }, 2000);
+      });
+
+      const saveButton = makeElement(
+        "button",
+        "button code-button",
+        "💾 Save Code"
+      );
+
+      saveButton.type = "button";
+
+      saveButton.addEventListener("click", () => {
+        downloadText(
+          safeFilename(level.name) + "-code.txt",
+          level.code
+        );
+      });
+
+      codeActions.appendChild(copyButton);
+      codeActions.appendChild(saveButton);
+
+      codeBox.appendChild(label);
+      codeBox.appendChild(codeText);
+      codeBox.appendChild(codeActions);
+
+      toggle.addEventListener("click", () => {
+        codeBox.hidden = !codeBox.hidden;
+
+        toggle.textContent = codeBox.hidden
+          ? "🔑 View Level Code"
+          : "Hide Level Code";
+      });
+
+      actions.appendChild(toggle);
+      card.appendChild(actions);
+      card.appendChild(codeBox);
+    } else if (actions.children.length > 0) {
+      card.appendChild(actions);
+    }
+
+    list.appendChild(card);
+  });
+}
+
+search.addEventListener("input", () => {
+  renderLevels(search.value);
+});
+
+renderLevels();
+
+</script>
 
 </body>
 </html>
